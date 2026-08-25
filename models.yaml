@@ -1,0 +1,15 @@
+# 模型注册表（新路线 = 实现 RouteModel + 在此注册）
+- name: r0
+  enabled: true
+  class: ielts.models.r0.R0Model
+  description: "R0 统计基线：Dirichlet 平滑频率 + 条件分布"
+
+- name: r1
+  enabled: true
+  class: ielts.models.r1.R1Model
+  description: "R1 子话题雷达：embedding 聚类 + 时序升温检测"
+
+- name: r2
+  enabled: true
+  class: ielts.models.r2.R2Model
+  description: "R2 滞后信号：Trends 外部热度融合（信号缺失自动降级 R1）"

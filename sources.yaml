@@ -1,0 +1,20 @@
+# 数据源注册表（新源 = 实现 adapter + 在此注册）
+- name: ielts-blog
+  enabled: true
+  schedule: weekly            # weekly | post-exam+1d
+  adapter: ielts.collector.ielts_blog.IeltsBlogAdapter
+  base_url: "https://www.ielts-blog.com/recent-ielts-exams/"
+  max_pages: 40               # 单次抓取上限（每页 ~10 篇文章）
+
+- name: ielts777
+  enabled: true
+  schedule: weekly
+  adapter: ielts.collector.ielts777.Ielts777Adapter
+  task2_url: "https://www.ielts777.com/writing/real-exam-questions/task2.html"
+  task1_url: "https://www.ielts777.com/writing/real-exam-questions/task1.html"
+
+- name: ielts-blog-sample
+  enabled: false
+  schedule: monthly        # 范文语料扩展（无考试日期，仅用于 L2 训练/聚类）
+  adapter: ielts.collector.ielts_blog_samples.IeltsBlogSamplesAdapter
+  max_pages_per_band: 30

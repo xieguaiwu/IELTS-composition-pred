@@ -1,0 +1,55 @@
+# IELTS-pred 主配置
+# 路径均为相对项目根目录（由 config.py 解析为绝对路径）
+
+paths:
+  raw_dir: data/raw                # 原始快照（不可变）
+  db_path: data/ielts.db
+  features_dir: data/features
+  reports_dir: reports
+  parquet_dir: data/features
+
+# 回测默认窗口
+backtest:
+  eval_start: "2024-01"
+  eval_end: "2025-12"
+  train_window_months: 24
+
+# 模型超参（文档 MODEL_MECHANISM §4）
+r0:
+  alpha: 20          # Dirichlet 先验强度（伪计数总数）
+  lambda_mix: 0.15   # 长期边际指数混合权重
+  beta_qtype: 10     # 题型条件分布先验强度
+  season_chi2_alpha: 0.05  # 季节修正显著性门槛
+  min_years_for_season: 5
+
+r1:
+  ewma_halflife_months: 6
+  trend_window_months: 24
+  rising_topk: 5
+  min_recent_count: 3        # 近 3 月计数准入门槛
+  min_cluster_size: 8        # HDBSCAN 参数（数据量够时启用聚类）
+  new_subtopic_cos_threshold: 0.75
+
+r2:
+  lag_min: 0
+  lag_max: 12
+  lag_stability_months: 3    # L* 滚动波动 > 3 月则弃用
+  weight: 0.5                # R2/R1 集成权重 w
+  min_overlap_months: 12
+
+embedding:
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  multilingual_model: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
+signals:
+  window_years: 5            # Trends 固定 5 年窗口查询
+
+llm:
+  provider: "deepseek" # 已启用 (2026-08-25)
+  base_url: ""
+  model: ""
+  monthly_call_budget: 1000
+  # API key 走环境变量：DEEPSEEK_API_KEY / GLM_API_KEY / OPENAI_API_KEY
+
+report:
+  disclaimer: "本系统输出为统计趋势估计，基于考生回忆等非官方数据，存在回忆偏差与考区偏差。预测结果仅供备考范围规划参考，不构成任何形式的考试内容承诺。"
